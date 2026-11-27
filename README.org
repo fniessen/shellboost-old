@@ -379,33 +379,8 @@ complete -A hostname ssh telnet nmap ftp ping host traceroute nslookup
 
 ** Changing Working Directory
 
-#+begin_src shell
-# When entering a directory, push it to the directory stack and list its
-# contents.
-cd() {
-    builtin pushd "$@" >/dev/null      # = setopt auto_pushd, in Zsh.
-    dirs_remove_dups                    # = setopt pushd_ignore_dups, in Zsh.
-    ls --color=auto -F
-}
-
-# Remove dups.
-dirs_remove_dups() {
-    declare -a new=() copy=("${DIRSTACK[@]:1}")
-    declare -A seen
-    local v i
-    seen[$PWD]=1
-    for v in "${copy[@]}"; do
-        if [ -z "${seen[$v]}" ]; then
-            new+=("$v")
-            seen[$v]=1
-        fi
-    done
-    dirs -c
-    for ((i=${#new[@]}-1; i>=0; i--)); do
-        builtin pushd -n "${new[i]}" >/dev/null
-    done
-}
-#+end_src
+Directory stack navigation is configured in
+[[file:../shellboost/README.org][ShellBoost]]. Changing directories does not automatically list their contents.
 
 ** Functions
 
@@ -1145,13 +1120,8 @@ zstyle -e ':completion:' list-colors 'thingy=${PREFIX##/} reply=( "=(#b)($thingy
 
 ** Changing Working Directory
 
-#+begin_src shell
-# List the directory contents after changing directory.
-cd() {
-    builtin cd "$@" >/dev/null
-    ls --color=auto -F
-}
-#+end_src
+Directory stack navigation is configured in
+[[file:../shellboost/README.org][ShellBoost]]. Changing directories does not automatically list their contents.
 
 ** Functions
 

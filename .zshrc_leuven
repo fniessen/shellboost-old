@@ -219,12 +219,6 @@ zstyle ':completion:*' menu select
 # - different style of menu completion.
 zmodload zsh/complist
 
-# List the directory contents after changing directory.
-cd() {
-    builtin cd "$@" >/dev/null
-    ls --color=auto -F
-}
-
 setopt AUTO_CD                  # Change directory given just path.
 
 # Load general completion.
