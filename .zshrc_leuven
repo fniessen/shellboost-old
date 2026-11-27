@@ -258,8 +258,6 @@ setopt BEEP
 autoload -U select-word-style
 select-word-style bash
 
-SAVEHIST=10000                  # To file; keep the legacy limit.
-
 setopt APPEND_HISTORY           # Append rather than overwrite history file.
 setopt EXTENDED_HISTORY         # Save timestamp and runtime information.
 setopt HIST_FIND_NO_DUPS        # Don't find duplicates in history.

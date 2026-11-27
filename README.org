@@ -458,18 +458,8 @@ Access and modify commands that you had previously typed at the command line.
 shopt -q -s cmdhist
 #+end_src
 
-#+begin_src shell
-# Set the in-memory history size.  This controls the number of commands
-# available for the current session.
-export HISTSIZE=5000
-
-# Set the on-disk history size.  This controls the number of commands stored in
-# the history file.
-export HISTFILESIZE=$HISTSIZE
-#+end_src
-
-History timestamps, command exclusions and appending to the history file are
-configured in [[file:../shellboost/README.org][ShellBoost's history configuration]].
+History sizes, timestamps, command exclusions and appending to the history file
+are configured in [[file:../shellboost/README.org][ShellBoost's history configuration]].
 
 Prefix a command with a space to hide it from history (suitable for sensitive
 information like passwords):
@@ -1226,9 +1216,8 @@ select-word-style bash
 
 ** History
 
-#+begin_src shell
-SAVEHIST=10000                  # To file; keep the legacy limit.
-#+end_src
+History sizes are configured in
+[[file:../shellboost/README.org][ShellBoost's history configuration]].
 
 #+begin_src shell
 setopt APPEND_HISTORY           # Append rather than overwrite history file.

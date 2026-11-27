@@ -135,14 +135,6 @@ shopt -q -s checkwinsize
 # Make multi-line commands 1 line in history.
 shopt -q -s cmdhist
 
-# Set the in-memory history size.  This controls the number of commands
-# available for the current session.
-export HISTSIZE=5000
-
-# Set the on-disk history size.  This controls the number of commands stored in
-# the history file.
-export HISTFILESIZE=$HISTSIZE
-
 # Ignore duplicate commands and commands starting with spaces.
 HISTCONTROL=ignoreboth:erasedups
 
