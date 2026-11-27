@@ -82,8 +82,6 @@ export LANG=C.UTF-8
 # For Unicode ruler in diff-so-fancy.  See issue #364.
 unset LC_CTYPE
 
-export PAGER="less"
-
 alias more='less'
 
 export LESS_TERMCAP_mb=$'\e[01;31m'     # Begin bold.
@@ -161,9 +159,6 @@ alias mv='mv -i'                        # Confirm move over an existing file.
 # Make an extract function!
 alias tgz='tar -zxvf'
 alias tbz2='tar -jxvf'
-
-# Display the contents of $PATH with each directory separated by a newline character.
-alias path='echo "$PATH" | tr ":" "\n"'
 
 # Display information about a command, function, or shell built-in.
 alias where='type -a'

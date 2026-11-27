@@ -219,11 +219,7 @@ zstyle ':completion:*' menu select
 # - different style of menu completion.
 zmodload zsh/complist
 
-# When entering a directory, push it to the directory stack and list its
-# contents.
-setopt auto_pushd
-setopt pushd_ignore_dups
-
+# List the directory contents after changing directory.
 cd() {
     builtin cd "$@" >/dev/null
     ls --color=auto -F
@@ -268,21 +264,16 @@ setopt BEEP
 autoload -U select-word-style
 select-word-style bash
 
-HISTFILE=~/.zsh_history         # Zsh doesn't save the history to a file by default.
-HISTSIZE=10000                  # In memory.
-SAVEHIST=$HISTSIZE              # To file.
+SAVEHIST=10000                  # To file; keep the legacy limit.
 
 setopt APPEND_HISTORY           # Append rather than overwrite history file.
 setopt EXTENDED_HISTORY         # Save timestamp and runtime information.
-setopt HIST_EXPIRE_DUPS_FIRST   # Allow dups, but expire old ones when I hit HISTSIZE.
 setopt HIST_FIND_NO_DUPS        # Don't find duplicates in history.
 setopt HIST_IGNORE_ALL_DUPS     #! Ignore duplicate commands regardless of commands in between.
 setopt HIST_IGNORE_DUPS         # Ignore duplicate commands.
 setopt HIST_REDUCE_BLANKS       # Leave blanks out.
-setopt HIST_SAVE_NO_DUPS        # Don't save duplicates.
 
 setopt INC_APPEND_HISTORY       # Write after each command.
-setopt SHARE_HISTORY            # Share history between sessions.
 
 # Print full time-date stamps in ISO8601 `yyyy-mm-dd hh:mm' format, and all entries.
 alias history="history -i 0"
@@ -290,10 +281,6 @@ alias h="history -i 0"
 
 # Use Emacs keybindings.
 bindkey -e
-
-# Move by whole words.
-bindkey '\e[1;5C' forward-word          # <C-right>
-bindkey '\e[1;5D' backward-word         # <C-left>
 
 # Search matching commands from the history.
 bindkey '\e[A' history-beginning-search-backward # <up>
@@ -324,7 +311,6 @@ autoload edit-command-line
 zle -N edit-command-line
 bindkey "\ee"      edit-command-line
 bindkey "\ev"      edit-command-line
-bindkey "\C-x\C-e" edit-command-line
 
 # Append " | less" to command
 append_less() {

@@ -77,9 +77,6 @@ PS4='+'$grn'[$0:$LINENO]+ '${reset_color}
 # M-h: run-help.
 bind '"\eh": "\C-a\eb\ed\C-y\e#man \C-y\C-m\C-p\C-p\C-a\C-d\C-e"'
 
-# Ignore case while completing filenames.
-bind "set completion-ignore-case on"
-
 # Treat hypens and underscores as the same if completion-ignore-case is on.
 bind "set completion-map-case on"
 
@@ -131,10 +128,6 @@ bind "set output-meta on"
 # # Show all autocomplete results at once instead of via the internal pager.
 # bind "set page-completions off"
 
-# Make first press of TAB list all matches (in case multiple possible
-# completions are possible).
-bind "set show-all-if-ambiguous on"
-
 # bind "set menu-complete-display-prefix on"
 
 
@@ -165,9 +158,6 @@ shopt -s cdspell
 # Make sure display get updated when terminal window get resized.
 shopt -q -s checkwinsize
 
-# When running two Bash windows, allow both to write to the history.
-shopt -s histappend
-
 # Make multi-line commands 1 line in history.
 shopt -q -s cmdhist
 
@@ -178,12 +168,6 @@ export HISTSIZE=5000
 # Set the on-disk history size.  This controls the number of commands stored in
 # the history file.
 export HISTFILESIZE=$HISTSIZE
-
-# Set the history timestamp format to ISO8601 (yyyy-mm-dd hh:mm).
-export HISTTIMEFORMAT="%Y-%m-%d %H:%M  "
-
-# Exclude common navigation and administrative commands from history.
-export HISTIGNORE="ls:cd:pwd:clear:history:exit:top:df"
 
 # Ignore duplicate commands and commands starting with spaces.
 HISTCONTROL=ignoreboth:erasedups

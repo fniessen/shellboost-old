@@ -21,12 +21,13 @@ and to /secure your place today/.
 
 * Important notice: repository obsolescence
 
-The ~shellboost~ repository is now obsolete. For the latest updates, features,
+The ~shellboost-old~ repository is now obsolete. For the latest updates, features,
 and improvements, please refer to the new repository [[https://github.com/fniessen/shellboost][shellboost]].
 
-The new repository contains all the enhancements and configurations from
-~shellboost~ with added functionality and optimizations. Please migrate to this
-new repo for continued support and updates.
+Settings confirmed identical or strictly equivalent to the new configuration
+have been removed from this repository. The remaining settings, including
+different implementations and values, are preserved for later review.
+Helpers required by these remaining settings are also retained.
 
 * How Shellboost is different from the default configuration
 
@@ -357,9 +358,6 @@ bind '"\eh": "\C-a\eb\ed\C-y\e#man \C-y\C-m\C-p\C-p\C-a\C-d\C-e"'
 ** Tab Completions
 
 #+begin_src shell
-# Ignore case while completing filenames.
-bind "set completion-ignore-case on"
-
 # Treat hypens and underscores as the same if completion-ignore-case is on.
 bind "set completion-map-case on"
 #+end_src
@@ -441,10 +439,6 @@ Completions:
 # # Show all autocomplete results at once instead of via the internal pager.
 # bind "set page-completions off"
 
-# Make first press of TAB list all matches (in case multiple possible
-# completions are possible).
-bind "set show-all-if-ambiguous on"
-
 # bind "set menu-complete-display-prefix on"
 
 
@@ -485,9 +479,6 @@ shopt -q -s checkwinsize
 Access and modify commands that you had previously typed at the command line.
 
 #+begin_src shell
-# When running two Bash windows, allow both to write to the history.
-shopt -s histappend
-
 # Make multi-line commands 1 line in history.
 shopt -q -s cmdhist
 #+end_src
@@ -502,13 +493,8 @@ export HISTSIZE=5000
 export HISTFILESIZE=$HISTSIZE
 #+end_src
 
-#+begin_src shell
-# Set the history timestamp format to ISO8601 (yyyy-mm-dd hh:mm).
-export HISTTIMEFORMAT="%Y-%m-%d %H:%M  "
-
-# Exclude common navigation and administrative commands from history.
-export HISTIGNORE="ls:cd:pwd:clear:history:exit:top:df"
-#+end_src
+History timestamps, command exclusions and appending to the history file are
+configured in [[file:../shellboost/README.org][ShellBoost's history configuration]].
 
 Prefix a command with a space to hide it from history (suitable for sensitive
 information like passwords):
@@ -1160,11 +1146,7 @@ zstyle -e ':completion:' list-colors 'thingy=${PREFIX##/} reply=( "=(#b)($thingy
 ** Changing Working Directory
 
 #+begin_src shell
-# When entering a directory, push it to the directory stack and list its
-# contents.
-setopt auto_pushd
-setopt pushd_ignore_dups
-
+# List the directory contents after changing directory.
 cd() {
     builtin cd "$@" >/dev/null
     ls --color=auto -F
@@ -1275,23 +1257,18 @@ select-word-style bash
 ** History
 
 #+begin_src shell
-HISTFILE=~/.zsh_history         # Zsh doesn't save the history to a file by default.
-HISTSIZE=10000                  # In memory.
-SAVEHIST=$HISTSIZE              # To file.
+SAVEHIST=10000                  # To file; keep the legacy limit.
 #+end_src
 
 #+begin_src shell
 setopt APPEND_HISTORY           # Append rather than overwrite history file.
 setopt EXTENDED_HISTORY         # Save timestamp and runtime information.
-setopt HIST_EXPIRE_DUPS_FIRST   # Allow dups, but expire old ones when I hit HISTSIZE.
 setopt HIST_FIND_NO_DUPS        # Don't find duplicates in history.
 setopt HIST_IGNORE_ALL_DUPS     #! Ignore duplicate commands regardless of commands in between.
 setopt HIST_IGNORE_DUPS         # Ignore duplicate commands.
 setopt HIST_REDUCE_BLANKS       # Leave blanks out.
-setopt HIST_SAVE_NO_DUPS        # Don't save duplicates.
 
 setopt INC_APPEND_HISTORY       # Write after each command.
-setopt SHARE_HISTORY            # Share history between sessions.
 #+end_src
 
 #+begin_src shell
@@ -1359,11 +1336,8 @@ bindkey -e
 | C-e         | Move to the end of the current line       |
 | C-l         | Clear the screen                          |
 
-#+begin_src shell
-# Move by whole words.
-bindkey '\e[1;5C' forward-word          # <C-right>
-bindkey '\e[1;5D' backward-word         # <C-left>
-#+end_src
+Ctrl+Left and Ctrl+Right are configured in
+[[file:../shellboost/README.org][ShellBoost]] to move by whole words.
 
 *** Commands For Manipulating The History
 
@@ -1852,9 +1826,7 @@ These variables work as follows:
 Set the user's preferred *text viewer* (~cat~, ~more~, ~less~ or ~most~) that will be used
 by programs such as ~man~ or ~git diff~.
 
-#+begin_src shell
-export PAGER="less"
-#+end_src
+The ~PAGER=less~ setting is provided by [[file:../shellboost/README.org][ShellBoost]].
 
 With the ~less~ command, you can *scroll up* in the file (with ~b~, backward one
 window) as well as *scroll down*; with the archaic ~more~ command, you can only
