@@ -151,11 +151,6 @@ alias du-summary='du --max-depth=1 -k | sort -nr | cut -f2 | xargs -d '\n' du -s
 
 alias mount='mount | column -t'
 
-# Play safe!  Prevent some accidental mistakes.
-alias rm='rm -i'                        # Confirm removing file.
-alias cp='cp -i'                        # Confirm copy over an existing file.
-alias mv='mv -i'                        # Confirm move over an existing file.
-
 # Make an extract function!
 alias tgz='tar -zxvf'
 alias tbz2='tar -jxvf'

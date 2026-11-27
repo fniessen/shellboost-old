@@ -2122,17 +2122,8 @@ List mounted file systems in a readable, tabulated format.
 alias mount='mount | column -t'
 #+end_src
 
-#+begin_src shell
-# Play safe!  Prevent some accidental mistakes.
-alias rm='rm -i'                        # Confirm removing file.
-alias cp='cp -i'                        # Confirm copy over an existing file.
-alias mv='mv -i'                        # Confirm move over an existing file.
-#+end_src
-
-#+begin_note
-The above aliases *alter* the *original* meaning of existing commands -- that
-scripts don't expect to see modified!
-#+end_note
+Aliases for confirming deletions and overwrites are configured in
+[[file:../shellboost/README.org][ShellBoost]].
 
 #+begin_src shell
 # Make an extract function!
